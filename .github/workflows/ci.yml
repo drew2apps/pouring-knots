@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Computer checks and figures
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Install the packages
+        run: pip install -r requirements.txt
+      - name: All layouts of small diagrams
+        run: |
+          python3 checks/small_knots.py | tee small_knots.txt
+          diff small_knots.txt checks/results/small_knots.txt
+      - name: Layouts of pretzel knots with six pours
+        run: |
+          python3 checks/pretzel_layouts.py | tee pretzel_layouts.txt
+          diff pretzel_layouts.txt checks/results/pretzel_layouts.txt
+      - name: Draw the figures
+        run: python3 paper/figures/make_figures.py
+
+  lean:
+    name: Lean proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Build all proofs and check their axioms
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+      - name: False variants must be rejected
+        run: sh lean/check_rejected.sh

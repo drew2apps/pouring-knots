@@ -1,0 +1,5 @@
+P(3, 3, 3, 2): 6 pours, 41 crossings, complement isometric to that of the pretzel knot: True
+P(3, 3, 3, -2): 6 pours, 39 crossings, complement isometric to that of the pretzel knot: True
+P(3, 3, 3, 6): 6 pours, 49 crossings, complement isometric to that of the pretzel knot: True
+P(3, -5, 3, 4): 6 pours, 55 crossings, complement isometric to that of the pretzel knot: True
+P(5, 3, -3, 2): 6 pours, 53 crossings, complement isometric to that of the pretzel knot: True

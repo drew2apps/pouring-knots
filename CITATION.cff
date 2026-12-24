@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these results or programs, please cite the paper and this repository."
+title: "pouring-knots: Lean files and programs for \"How many pours does a knot need?\""
+type: software
+version: 1.0.0
+date-released: 2026-12-23
+doi: 10.5281/zenodo.25586624
+authors:
+  - family-names: Carlson
+    given-names: Drew
+    orcid: "https://orcid.org/0009-0002-2198-2181"
+repository-code: "https://github.com/drew2apps/pouring-knots"
+license: Apache-2.0
+abstract: >-
+  The least number of pours, laid one on top of another, with which a knot can be laid down: a Lean 4 proof of the
+  formula for this number and of its bounds in terms of the bridge number, and programs that test the results on small
+  knots and on pretzel knots.
+keywords:
+  - knots
+  - bridge number
+  - thin position
+  - trunk of a knot
+  - knot diagrams
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "How many pours does a knot need?"
+  year: 2026
+  doi: 10.5281/zenodo.25586624
+  authors:
+    - family-names: Carlson
+      given-names: Drew
+      orcid: "https://orcid.org/0009-0002-2198-2181"

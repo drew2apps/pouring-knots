@@ -1,0 +1,9 @@
+249 table diagrams, searched up to 6 pours; with fewer pours than the theorem: 0
+  knots that need 3:  3 pours: 2, 4 pours: 2, 5 pours: 5, 6 pours: 18, more than 6: 68
+  knots that need 5:  5 pours: 25, 6 pours: 38, more than 6: 91
+1337 redrawn diagrams, searched up to 4 pours; with fewer pours than the theorem: 0
+  knots that need 3:  3 pours: 5, 4 pours: 4, more than 4: 482
+  knots that need 5:  none found, more than 4: 846
+closed braid diagram of T(3,4): 5 pours, the theorem says 5
+closed braid diagram of T(4,5): 7 pours, the theorem says 7
+layouts of the table diagram of the trefoil with 2 and 3 pours: 0 and 24

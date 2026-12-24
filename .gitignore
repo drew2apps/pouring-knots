@@ -1,0 +1,7 @@
+__pycache__/
+lean/.lake/
+checks/fewest_pours
+paper/*.aux
+paper/*.log
+paper/*.out
+.DS_Store

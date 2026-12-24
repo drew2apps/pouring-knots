@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbf{R}}
+\DeclareMathOperator{\trunk}{trunk}
+
+\hypersetup{pdftitle={How many pours does a knot need?},pdfauthor={Drew Carlson}}
+\title[Pouring knots]{How many pours does a knot need?}
+\author{Drew Carlson}
+\thanks{ORCID 0009-0002-2198-2181.}
+\date{23 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A thread of honey that falls on a plate always lands on top of what is already there. In one pour it can never form a knot. We ask how many pours, laid one on top of another and joined at their ends, are needed to lay down a given closed knot $K$, and call the least number $p(K)$. We show that $p(K)$ is the least value of $2M-r$ over all positions of $K$ in space, where $M$ is the number of local maxima of the height and $r$ counts those thick levels that are crossed by a strand going straight from a minimum to a maximum. If $K$ is not trivial and has bridge number $b$, then $b+1\le p(K)\le 2b-1$, and we determine when $p(K)=b+1$. We also show $p(K)\ge\trunk(K)-1$, where $\trunk(K)$ is Ozawa's invariant. It follows that $p(K)=2b-1$ for meridionally small knots, among them all torus knots, while pretzel knots with $b\ge3$ columns, each with at least two crossings, need only $b+2$ pours. The formula, the bounds in terms of $b$ and the bound from the trunk have been checked in Lean, for pours described as curves in space.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Pour a thin thread of honey on a plate and move your hand as you like. Whatever lands later lies on top of what landed earlier. If the two ends of the thread are then joined, the closed curve is unknotted: this is the classical fact that a \emph{descending} diagram is a diagram of the trivial knot. To make a knot one has to stop, start again somewhere else, and join the pieces. How many pieces are needed?
+
+\begin{definition}\label{def:pour}
+Let $D$ be a diagram of a knot $K$. A \emph{layout} of $D$ with $k$ pours is a set of $k$ points of $D$, none of them a crossing, that cut $D$ into arcs, together with an order $1,2,\dots,k$ of the arcs, such that
+\begin{enumerate}
+\item where two different arcs cross, the one with the larger number is on top;
+\item each arc has a direction such that, at each of its crossings with itself, the part that is laid later is on top.
+\end{enumerate}
+The arcs are called \emph{pours}. The \emph{pour number} $p(K)$ is the least $k\ge1$ for which some diagram of $K$ has a layout with $k$ pours. So $p(K)=1$ if and only if $K$ is trivial.
+\end{definition}
+
+Neighbouring pours need not be laid one after the other, and their directions need not agree along $K$. Figure~\ref{fig:trefoil} shows the trefoil in three pours. (Real honey flows together where it touches. Icing or hot glue is a better material.)
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\textwidth]{figures/trefoil_pours.pdf}
+\caption{The trefoil in three pours. Each pour starts at the open dot and ends at the full dot; earlier pours are grey. The second pour passes over itself once.}\label{fig:trefoil}
+\end{figure}
+
+\subsection{Results}
+We look at positions of $K$ in $\R^3$ for which the height $z$ restricted to $K$ has finitely many critical points, all of them non-degenerate and at different heights. We call the minima \emph{lows} and the maxima \emph{highs}. There are as many highs as lows. Reading upwards, the critical points form runs of lows and runs of highs in turn. A run of lows together with the run of highs that follows it is a \emph{block}, and a level between the two runs is a \emph{thick level}. So there is one thick level for each block. (Levels between two blocks are the thin levels of Gabai's thin position \cite{Gab87}.) We call a block, and its thick level, \emph{linked} if some strand of $K$ goes from a low of the block to a high of the same block without another critical point in between.
+
+\begin{thmA}
+$p(K)=\min\,(2M-r)$, where the minimum is over all positions of $K$ as above, $M$ is the number of highs and $r$ is the number of linked blocks.
+\end{thmA}
+
+Let $b(K)$ be the bridge number, the least possible number of highs.
+
+\begin{thmB}
+Let $K$ be a non-trivial knot with bridge number $b$.
+\begin{enumerate}
+\item $b+1\le p(K)\le 2b-1$. In particular $p(K)=3$ if and only if $b=2$, and $p(K)$ is never $2$.
+\item $p(K)=b+1$ if and only if $K$ is the connected sum of $b-1$ two-bridge knots (of a single one if $b=2$). So a prime knot with $b\ge3$ has $p(K)\ge b+2$.
+\item $p(K)\ge\trunk(K)-1$.
+\end{enumerate}
+\end{thmB}
+
+Here $\trunk(K)$ is the invariant of Ozawa \cite{Oza10a}: the least number $n$ such that $K$ has a position in which every level plane that misses the critical points meets $K$ in at most $n$ points. (Ozawa works with the level spheres of a height function on $S^3$. This is the same: $K$ misses some vertical line, and without this line and the two poles the level spheres become level planes.)
+
+\begin{thmC}
+\begin{enumerate}
+\item If $K$ is non-trivial and meridionally small, then $p(K)=2b(K)-1$. For the $(m,n)$-torus knot, with $m,n\ge2$ coprime, this gives $p=2\min(m,n)-1$.
+\item Let $b\ge3$, and let $K$ be a pretzel knot $P(a_1,\dots,a_b)$ with $|a_i|\ge2$ for all $i$. Then $b(K)=b$ and $p(K)=b+2$.
+\end{enumerate}
+\end{thmC}
+
+So for prime knots both of the bounds $b+2$ and $2b-1$ are attained for every $b\ge3$. For $b=3$ they agree, and every prime knot with bridge number three needs exactly five pours. For $b=4$ the torus knot $T(4,5)$ needs seven pours and $P(3,3,3,2)$ needs six.
+
+\subsection{Related notions}\label{sec:related}
+We did not find the pour number in the literature. The closest notion that we know of is Ozawa's \emph{segment number} \cite{Oza26a}. There a diagram is also cut into arcs, one of any two arcs passing over the other wherever they meet. But an arc may not cross itself, and the arcs may lie in a cycle, the first over the second, the second over the third and the third over the first, which cannot be poured. The two numbers behave differently. Ozawa showed that there are knots of every bridge number $n\geq 2$ with segment number three \cite{Oza26b}, while $p\ge b+1$.
+
+In a \emph{petal projection} \cite{ACD12} the knot consists of straight strands that all pass through one point at different heights, and loops outside that do not cross. Cut in the middle of every loop, it is a layout, so $p(K)$ is at most the petal number. For $T(n,n+1)$ the petal number is $2n+1$ \cite{ACD12,ACF13}, and $p=2n-1$. The ascending number \cite{Oza10b} counts the crossing changes that are needed to make a diagram descending, not the pieces. Sums over thick levels minus sums over thin levels, though not the count in Theorem~A, appear in the additive invariants of Taylor and Tomova \cite{TT18}. The number of thick levels of a thin position is the \emph{height} studied by Blair and Ozawa \cite{BO19}. Theorem~A counts some of the thick levels, those that are linked, and of positions that need not be thin. A grid diagram also consists of two layers of arcs, but the arc index $\alpha(K)$ \cite{Cro95} counts straight arcs and not what lies on what. By looking at the corners of a grid diagram from its two diagonal directions one finds $\alpha(K)\ge2b(K)$, so $p(K)\le\alpha(K)-1$ for non-trivial $K$ by Theorem~B(1).
+
+\section{Layouts and positions}\label{sec:formula}
+
+\subsection{From a layout to a position}
+Let a layout with $k$ pours be given. Choose a small $\varepsilon>0$. Give pour $i$ the heights from $i-1+\varepsilon$ to $i-\varepsilon$, increasing in the direction in which it is laid. Join neighbouring pours by vertical segments over the cutting points. No other part of the diagram lies over a cutting point, so the segments meet nothing else. The resulting closed curve projects to $D$, and at every crossing the strand on top is the higher one. A curve is determined up to isotopy by its diagram, so this curve is $K$. Rounding its corners does not change this, and it gives a position of $K$.
+
+\begin{lemma}\label{lem:count}
+Let $k\ge2$. In this position every critical point is at the start or at the end of a pour. There is a low at the start of pour $i$ if and only if the pour that is joined to it there has a number larger than $i$. There is a high at the end of pour $i$ if and only if the pour that is joined to it there has a number smaller than $i$.
+\end{lemma}
+\begin{proof}
+Pours and vertical segments are monotone, so critical points are at the ends of pours. The start of pour $i$ has height $i-1+\varepsilon$, and pour $i$ goes up from it. The vertical segment there leads to an end of another pour $j$, whose height is at least $j-1+\varepsilon$ and at most $j-\varepsilon$. If $j>i$ the segment also goes up, and there is a low. If $j<i$ it goes down, and there is none. The other statement follows by turning the picture upside down.
+\end{proof}
+
+Let $A$ be the number of pours with both a low at the start and a high at the end, and $N$ the number of pours with neither. Every critical point belongs to one pour, so $2M=k+A-N$, that is,
+\begin{equation}\label{eq:count}
+k=2M-A+N .
+\end{equation}
+If pour $i$ has a low at its start and a high at its end, then no critical point has a height strictly between $i-1+\varepsilon$ and $i-\varepsilon$. So there is a thick level between them, and the pour itself is a strand that makes its block linked. Different pours of this kind give different thick levels. Hence $A\le r$, and
+\begin{equation}\label{eq:lower}
+k\ge2M-r .
+\end{equation}
+For $k=1$ the knot is trivial. It has a position with one low, one high and one linked block, where $2M-r=1$. So in every case $p(K)$ is at least the minimum in Theorem~A.
+
+\subsection{From a position to a layout}
+\begin{lemma}\label{lem:flat}
+Let $K$ be in a position as in the introduction, with critical heights $h_1<\dots<h_{2M}$. Then $K$ can be moved, without changing the order or the type of its critical points or the way in which strands connect them, to a curve that consists of simple arcs $c_1,\dots,c_{2M}$, with $c_i$ in the plane $z=h_i$, and of vertical segments. The segments at an arc $c_i$ go up from both its ends if $c_i$ comes from a low, and down if it comes from a high.
+\end{lemma}
+\begin{proof}
+Flatten $K$ near each critical point to a short arc in its level plane, so short that it is simple and meets no other strand. Two strands leave the level of a low at the two ends of its arc, and two strands reach the level of a high at the two ends of its arc. Between critical heights the set $K\cap\{z=h\}$ consists of finitely many points that move with $h$. By isotopy extension there are diffeomorphisms $\varphi_h$ of the plane, $\varphi_{h_1}=\mathrm{id}$, that depend continuously on $h$ and carry these points along; when two points are born at a low they are included from then on, and when two points disappear at a high they are dropped. Then $\Phi(x,h)=(\varphi_h(x),h)$ is a homeomorphism of $\R^3$, and it is isotopic to the identity through the maps $(x,h)\mapsto(\varphi_{th+(1-t)h_1}(x),h)$. In $\Phi^{-1}(K)$ the strands between critical heights are vertical. The short arc at height $h_i$ has become its image under $\varphi_{h_i}^{-1}$. This is again a simple arc in the plane $z=h_i$, and it is disjoint from the vertical segments except at its ends.
+\end{proof}
+
+By a small further motion we may assume that the vertical segments lie over different points of the plane, that no arc $c_i$ passes over or under the ends of another arc, and that the projections of the arcs cross transversally. Now project to the plane. The vertical segments become points, and the $2M$ arcs are pours in the order of their heights: each is simple, and a higher arc passes over a lower one. This is a layout with $2M$ pours. We can save one pour in each linked block.
+
+\begin{lemma}\label{lem:slide}
+Let $c$ be a low, and suppose that the next critical point above it is also a low, $c'$. Then $c$ can be moved above $c'$ by an isotopy that changes nothing but the arc $c$ and the length of the vertical segments at its ends. In the same way a high can be moved below the high just below it.
+\end{lemma}
+\begin{proof}
+Let $E$ be the level plane that contains $c$. We first move $c$ inside $E$ until its projection is disjoint from that of $c'$.
+
+The plane $E$ meets $K$ in $c$ and in points of vertical segments. The vertical segments at the ends of $c'$ go up from $c'$, so they do not reach $E$. Every other vertical segment that meets $E$, at the ends of $c$ included, also passes the height of $c'$, because no high lies in between. It is disjoint from $c'$ there. So the projection of $c'$ to $E$, a simple arc $\gamma$, contains no point of a vertical segment, and in particular no end of $c$. The same is true of a disc $U\subset E$ that is a sufficiently thin neighbourhood of $\gamma$, since there are only finitely many vertical segments.
+
+We may assume that $c$ crosses $\gamma$ transversally in $m$ points and that $c\cap U$ consists of $m$ short arcs that cross $U$ from side to side, one through each of these points. If $m>0$, take the crossing point nearest to one end $e$ of $\gamma$, along $\gamma$. Its short arc cuts $U$ into two parts, and the part that contains $e$ contains nothing else of $c$ and no point of a vertical segment. So we can push the short arc across this part and out of $U$, past $e$. This is an isotopy of $c$ in $E$ with fixed ends, $c$ stays simple and meets no other part of $K$, and $m$ goes down by one. After $m$ steps $c$ is disjoint from $U$.
+
+Now the projections of $c$ and $c'$ are disjoint, and $c$ can be raised past the height of $c'$ while the vertical segments at its ends become shorter. The second statement follows by turning the picture upside down.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+One inequality is \eqref{eq:lower}. For the other, let a position with $M$ highs and $r$ linked blocks be given, in the form of Lemma~\ref{lem:flat}. In every linked block choose a low $c$ and a high $d$ that are joined by a vertical segment. By Lemma~\ref{lem:slide} we can move $c$ to the top of the lows of its block and $d$ to the bottom of the highs. Now $c$ and $d$ are neighbours in height, and they share an end in the projection. Lay $c$ towards this end and go on along $d$. Both arcs are simple and $d$ is above $c$, so their union is a single pour in the sense of Definition~\ref{def:pour}. The blocks do not disturb each other, since the lemma only exchanges neighbouring lows or neighbouring highs of one block. (If $c$ and $d$ share both ends, then $K$ is trivial and one pour is enough.) This gives a layout with $2M-r$ pours.
+\end{proof}
+
+\section{Bounds}\label{sec:bounds}
+
+\begin{proof}[Proof of Theorem B(1)]
+Take a position with $b$ highs. A low that lies just above a high can be pushed below it, along a path that avoids the rest of $K$, without new critical points. So we may put all lows below all highs, which is the usual bridge position. There is one block, and it is linked, since a strand that goes up from a low can only end at a high. So $p(K)\le2b-1$.
+
+For the lower bound take a layout with $k=p(K)$ pours. As $K$ is not trivial, $k\ge2$. The first pour has no high at its end, because its neighbour has a larger number, and the last pour has no low at its start. So $A\le k-2$, and \eqref{eq:count} gives $2M\le k+A\le2k-2$. Hence $b\le M\le k-1$. The remaining statements follow, since $b\ge2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B(2)]
+Suppose $p(K)=k=b+1$. Then all the inequalities above are equalities: $M=b$, $N=0$, and each of the pours $2,\dots,k-1$ has a low at its start and a high at its end. The first pour has a low only and the last a high only. So from bottom to top the critical points are a low, then $k-2$ pairs consisting of a low and a high, then a high. A level plane between two consecutive pours has one more low than highs below it, so it meets $K$ in two points. These planes cut $K$ into a connected sum of $k$ knots. The first and the last are trivial. Each of the others has a position with two highs, so its bridge number is at most two. By Schubert \cite{Sch54,Schu03} the bridge number minus one is additive under connected sum. So the $k-2=b-1$ summands $K_i$ in the middle satisfy $\sum_i(b(K_i)-1)=b-1$. No term is larger than one, so $b(K_i)=2$ for all $i$.
+
+Conversely, let $K$ be the sum of $b-1$ two-bridge knots. Stack positions with two highs on top of each other, and merge the last high of each with the first low of the next. Each summand has the critical points low, low, high, high, and each merger removes a high and the low above it. What is left is low, low, high, then low, high for each summand in the middle, and low, high, high for the last. So this is a position with $b$ highs and $b-1$ blocks. (If $b=2$ there is nothing to merge.) Consider the first high of a block and the level just below it. This level meets $K$ in four points. Two of them lead straight down to the last low of the block. Below that low there is a single arc of $K$, and the other two points lead down to its ends. If the high joined the points of one of these pairs, $K$ would have a closed component. So it joins a point of one pair to a point of the other, and the block is linked. Theorem~A gives $p(K)\le2b-(b-1)=b+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B(3)]
+Take the position that belongs to a layout with $k=p(K)\ge2$ pours. The number of points in which a level plane meets $K$ is twice the difference of the number of lows and the number of highs below it, and also twice the difference of the number of highs and the number of lows above it. Each pour has at most one low and one high. For a plane through pour $i$ this gives at most $2\min(i,k-i+1)$ points, and for a plane between pours $i$ and $i+1$ at most $2\min(i,k-i)$. So
+\begin{equation}\label{eq:trunk}
+\trunk(K)\le2\Bigl\lfloor\frac{p(K)+1}2\Bigr\rfloor\le p(K)+1. \qedhere
+\end{equation}
+\end{proof}
+
+\begin{proposition}\label{prop:sum}
+If $K_1$ and $K_2$ are non-trivial, then $p(K_1\#K_2)\le p(K_1)+p(K_2)-2$.
+\end{proposition}
+\begin{proof}
+Take positions of $K_1$ and $K_2$ that attain the minimum in Theorem~A, put the second above the first, and merge the last high of $K_1$ with the first low of $K_2$. The number of highs is $M_1+M_2-1$, and the blocks are those of $K_1$ and those of $K_2$. The last block of $K_1$ has at least two highs: otherwise the level below its only high meets $K_1$ in two points, so the block has one low, and nothing is below it, so $K_1$ is trivial. If the block is linked, then by Lemma~\ref{lem:slide} we can let its lowest high be one that is joined to a low of the block. Only the topmost high of the block is merged, so this high is not lost. The same holds for the first block of $K_2$. So all linked blocks stay linked, and $2(M_1+M_2-1)-(r_1+r_2)=p(K_1)+p(K_2)-2$.
+\end{proof}
+
+\section{Knots with known pour number}\label{sec:values}
+
+\begin{proof}[Proof of Theorem C(1)]
+A knot is called meridionally small if its exterior contains no essential surface with meridional boundary. Ozawa \cite[Theorem 1.7]{Oza10a} proved that such a knot has $\trunk(K)=2b(K)$. So \eqref{eq:trunk} gives $\lfloor(p(K)+1)/2\rfloor\ge b$, that is, $p(K)\ge2b-1$, and Theorem~B(1) gives equality. Torus knots are meridionally small \cite[Remark 1.12]{Oza10a}, and the bridge number of the $(m,n)$-torus knot is $\min(m,n)$ by Schubert \cite{Sch54}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.93\textwidth]{figures/pretzel_heights.pdf}
+\caption{The pretzel knot $P(3,3,3,2)$ in a position with four highs and two linked blocks, so that $2M-r=6$. In each block the orange strand goes from a low straight to a high, and these two share a pour.}\label{fig:heights}
+\end{figure}
+
+\begin{proof}[Proof of Theorem C(2)]
+The pretzel knot $P(a_1,\dots,a_b)$ is a Montesinos knot with $b$ rational tangles, none of them integral, and $b(K)=b$ by Boileau and Zieschang \cite{BZ85}.
+
+\emph{Upper bound.} The knot consists of $b$ vertical twisted columns, arranged in a circle, the $i$-th with $|a_i|$ crossings. Let $L_i$ and $R_i$ be the left and the right side of column $i$, with indices modulo $b$. There is a low $m_i$ that joins the bottoms of $R_i$ and $L_{i+1}$, and a high $M_i$ that joins their tops. The strands in the columns are monotone. So the only condition on the heights is that column $i$ is above $m_{i-1}$ and $m_i$ and below $M_{i-1}$ and $M_i$, and we can choose the order (a column may be extended by long vertical strands, as the outer strands in Figure~\ref{fig:heights} show)
+\[
+m_b,\,m_1,\,m_2\;|\;M_1,\ \; m_3\;|\;M_2,\ \; m_4\;|\;M_3,\ \dots,\ \; m_{b-1}\;|\;M_{b-2},\,M_{b-1},\,M_b,
+\]
+where the bars are the thick levels (for $b=3$ it is $m_3,m_1,m_2\,|\,M_1,M_2,M_3$; for $b=4$ see Figure~\ref{fig:heights}). Column $1$ and column $2$ are at the first bar, column $i$ is at the bar after $m_i$ for $3\le i\le b-1$, and column $b$ is at the last bar. There are $b-2$ blocks. At most one of the $a_i$ is even, since $K$ has one component. We number the columns so that $a_2,\dots,a_{b-1}$ are odd. The low $m_i$, $2\le i\le b-1$, is attached to the bottom of $R_i$. As $a_i$ is odd, the strand that starts there ends at the top of $L_i$, where the high $M_{i-1}$ is attached. So all blocks are linked, and $p(K)\le2b-(b-2)=b+2$.
+
+\emph{Lower bound.} By Theorem~B we have to show that $K$ is not a sum of $b-1\ge2$ two-bridge knots. The double cover of $S^3$ branched along such a sum is a connected sum of $b-1$ lens spaces, none of them $S^3$, so it is reducible. The double cover branched along $K$ is a Seifert fibred space over $S^2$ with $b\ge3$ exceptional fibres, of orders $|a_1|,\dots,|a_b|$ \cite{Mon73}; they are exceptional because $|a_i|\ge2$. A Seifert fibred space is irreducible unless it is $S^1\times S^2$, the non-orientable $S^2$-bundle over $S^1$ or $\mathbf{RP}^3\#\mathbf{RP}^3$ \cite{Hat07}. The first homology of the double cover branched along a knot is finite of odd order, so none of these three occurs here.
+
+\emph{$K$ is prime.} If $K$ were a sum of two non-trivial knots, its double branched cover would be the connected sum of theirs. Neither of these is $S^3$ by Waldhausen \cite{Wal69}, so the cover would be reducible.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/six_pours.pdf}
+\caption{A layout of $P(3,3,3,2)$ with six pours, from the position in Figure~\ref{fig:heights}. The third pour is a low and a high in one, and so is the fourth. SnapPy confirms the knot type (Section~\ref{sec:checks}). The dots are the ends of pours. The two halves are drawn side by side but lie on top of each other, and four of the dots appear in both.}\label{fig:six}
+\end{figure}
+
+\section{Computer checks}\label{sec:checks}
+The proofs do not depend on this section. We used it to look for mistakes.
+
+\emph{All layouts of small diagrams.} A program tried all ways to cut a given diagram and to order the pieces. For the $249$ prime knots with $3$ to $10$ crossings we took the diagrams that SnapPy \cite{SnapPy} supplies and searched for layouts with up to six pours. Of these knots $95$ have bridge number two and $154$ have bridge number three \cite{KnotInfo}. We also searched $1{,}337$ diagrams with at most $20$ crossings, obtained from them by random Reidemeister moves, for layouts with up to four pours. No diagram of a knot with bridge number two had a layout with fewer than three pours, and no diagram of a knot with bridge number three had one with fewer than five. The usual diagram of the trefoil has $24$ layouts with three pours, up to sliding the cutting points between crossings, if the two directions of a pour are counted separately when both are possible. A diagram with few crossings often needs more than $p(K)$ pours. The closed braid diagrams of $T(3,4)$ and $T(4,5)$ need exactly five and seven, the values in Theorem~C.
+
+\emph{Layouts of pretzel knots.} We carried out the construction of Section~\ref{sec:formula} for $P(3,3,3,2)$, $P(3,3,3,-2)$, $P(3,3,3,6)$, $P(3,-5,3,4)$ and $P(5,3,-3,2)$. Each time it gave a diagram with six pours (Figure~\ref{fig:six}), and SnapPy confirmed that its complement is isometric to that of the pretzel knot. This identifies the knot up to mirror image, and mirror images have the same pour number: turn the picture upside down.
+
+The programs and their results are in the folder \texttt{checks} of the repository \cite{Repo}.
+
+\section{Formal verification}\label{sec:lean}
+Theorems~A, B(1) and~B(3) have been checked with the proof assistant Lean~4 \cite{Lean4} and its library Mathlib \cite{mathlib}, with pours described as curves in space instead of arcs of a diagram, and with $b(K)\ge2$ in place of ``non-trivial''. The Lean files use no axioms beyond the three standard ones. They are in the folder \texttt{lean} of the repository \cite{Repo}, with a list that matches them to this paper.
+
+A knot is given there as a continuous injective closed curve in $\R^3$, and two curves are the same knot if an ambient isotopy carries one to the other. A \emph{position} is a curve that consists of finitely many pieces on which the height is strictly monotone, with critical points at different heights. A curve \emph{with $k$ pours} consists of $k$ pieces on which the height is strictly monotone, which lie in $k$ separate layers of height, joined by vertical segments. The pour number is the least $k$ for which the knot can be moved to such a curve. A continuous curve need not have a position, since it may be wild. For every knot that has one, that is, for every tame knot, the following is proved in Lean.
+\begin{itemize}
+\item The pour number is the least value of $2M-r$ over all positions (Theorem~A).
+\item If $b\ge2$, then $b+1\le p(K)\le2b-1$, and $p(K)=3$ if and only if $b=2$ (Theorem~B(1)).
+\item If $b\ge2$ and $p(K)=b+1$, then some curve with $b+1$ pours has $b$ highs and meets every level plane between two pours in two points. This is the first step in the proof of Theorem~B(2).
+\item $p(K)\ge\trunk(K)-1$ (Theorem~B(3)), and if $\trunk(K)=2b$, then $p(K)=2b-1$. This is Theorem~C(1) with the theorem of Ozawa as an assumption.
+\end{itemize}
+
+The formal proof of the upper bound in Theorem~A follows Section~\ref{sec:formula} with two changes. The strands are straightened without flattening the critical points. And instead of raising a low past the next low, the next low is pushed down along a path that avoids the rest of the knot. The same step moves a low below a high, which gives $p(K)\le2b-1$.
+
+Layouts of diagrams (Definition~\ref{def:pour}) do not appear in the Lean files, but they give the same number. A layout with $k$ pours gives a curve with $k$ pours, by the construction before Lemma~\ref{lem:count}, which also works for $k=1$. Conversely, let a curve with $k$ pours be given. At the heights of a pour the curve has, besides the pour, only finitely many vertical segments. Where the pour ends at a low or a high it may wind around the segment that starts there, even infinitely often. Turning small discs around the segment in the level planes removes this. Then each pour can be replaced by a polygonal arc close to it, by an isotopy that keeps all heights, and a general choice of these arcs makes the projection a diagram in which no pour passes over or under a cutting point. If every pour is run upwards, this is a layout with $k$ pours. In the same way every position in the sense of Lean can be made polygonal without a change of heights. So it is a tame knot, and the bridge number and the trunk in the Lean files are the usual ones.
+
+The connected sums in Theorem~B(2) and Proposition~\ref{prop:sum}, Theorem~C(2) and the theorem of Ozawa have not been formalised.
+
+\section{Questions}\label{sec:questions}
+
+\begin{question}
+Is $p(K_1\#K_2)=p(K_1)+p(K_2)-2$ for all non-trivial $K_1$ and $K_2$?
+\end{question}
+Theorem~B(2) shows this when $K_1$ and $K_2$ are sums of two-bridge knots. It also holds when $K_1$ is such a sum and $p(K_2)=b(K_2)+2$. Then $K_1\#K_2$ is not a sum of two-bridge knots, since the decomposition into prime knots is unique, and Theorem~B(2) gives $p(K_1\#K_2)\ge b(K_1\#K_2)+2=b(K_1)+b(K_2)+1$, which is the upper bound in Proposition~\ref{prop:sum}. The trunk does not help in general, since $\trunk(K_1\#K_2)$ is the larger of $\trunk(K_1)$ and $\trunk(K_2)$, by Davies and Zupan \cite{DZ17}.
+
+\begin{question}
+Which numbers between $b+2$ and $2b-1$ are pour numbers of prime knots with bridge number $b$? The first case that we cannot decide is $b=5$ and $p=8$.
+\end{question}
+
+\begin{question}
+Is the minimum in Theorem~A always attained by a position with $M=b(K)$?
+\end{question}
+For Gabai's width the corresponding statement is false \cite{BT13}.
+
+\begin{question}
+What changes if several nozzles pour at the same time?
+\end{question}
+
+\appendix
+\section{Use of AI tools}
+AI tools were used in finding and writing the proofs, in writing the Lean files and the programs and drawing the figures, in the literature search and in writing and editing the text. The author takes full responsibility for the paper.
+
+{\sloppy
+\begin{thebibliography}{99}
+
+\bibitem{ACD12} C.~Adams, T.~Crawford, B.~DeMeo, M.~Landry, A.~T.~Lin, M.~Montee, S.~Park, S.~Venkatesh and F.~Yhee, \emph{Knot projections with a single multi-crossing}, J.\ Knot Theory Ramifications \textbf{24} (2015), no.~3, 1550011; arXiv:1208.5742.
+
+\bibitem{ACF13} C.~Adams, O.~Capovilla-Searle, J.~Freeman, D.~Irvine, S.~Petti, D.~Vitek, A.~Weber and S.~Zhang, \emph{Bounds on \"ubercrossing and petal numbers for knots}, J.\ Knot Theory Ramifications \textbf{24} (2015), no.~2, 1550012; arXiv:1311.0526.
+
+\bibitem{BO19} R.~Blair and M.~Ozawa, \emph{Height, trunk and representativity of knots}, J.\ Math.\ Soc.\ Japan \textbf{71} (2019), 1105--1121; arXiv:1709.07123.
+
+\bibitem{BT13} R.~Blair and M.~Tomova, \emph{Width is not additive}, Geom.\ Topol.\ \textbf{17} (2013), 93--156; arXiv:1005.1359.
+
+\bibitem{BZ85} M.~Boileau and H.~Zieschang, \emph{Nombre de ponts et g\'en\'erateurs m\'eridiens des entrelacs de Montesinos}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 270--279.
+
+\bibitem{Cro95} P.~R.~Cromwell, \emph{Embedding knots and links in an open book. I. Basic properties}, Topology Appl.\ \textbf{64} (1995), 37--58.
+
+\bibitem{DZ17} D.~Davies and A.~Zupan, \emph{Natural properties of the trunk of a knot}, J.\ Knot Theory Ramifications \textbf{26} (2017), no.~12, 1750080; arXiv:1608.00019.
+
+\bibitem{Gab87} D.~Gabai, \emph{Foliations and the topology of $3$-manifolds. III}, J.\ Differential Geom.\ \textbf{26} (1987), 479--536.
+
+\bibitem{Hat07} A.~Hatcher, \emph{Notes on basic $3$-manifold topology}, \url{https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf}.
+
+\bibitem{KnotInfo} C.~Livingston and A.~H.~Moore, \emph{KnotInfo: Table of Knot Invariants}, \url{https://knotinfo.org}, December 2026.
+
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, 625--635.
+
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+
+\bibitem{Mon73} J.~M.~Montesinos, \emph{Variedades de Seifert que son recubridores c\'iclicos ramificados de dos hojas}, Bol.\ Soc.\ Mat.\ Mexicana (2) \textbf{18} (1973), 1--32.
+
+\bibitem{Oza10a} M.~Ozawa, \emph{Waist and trunk of knots}, Geom.\ Dedicata \textbf{149} (2010), 85--94; arXiv:0905.4340. We use the numbering of the arXiv version.
+
+\bibitem{Oza10b} M.~Ozawa, \emph{Ascending number of knots and links}, J.\ Knot Theory Ramifications \textbf{19} (2010), 15--25; arXiv:0705.3337.
+
+\bibitem{Oza26a} M.~Ozawa, \emph{Segment number of knots}, J.\ Knot Theory Ramifications \textbf{35} (2026), no.~11, doi:\,10.1142/S0218216526500215; arXiv:0705.4348.
+
+\bibitem{Oza26b} M.~Ozawa, \emph{Does every non-trivial knot have segment number three?}, arXiv:2611.29175.
+
+\bibitem{Repo} D.~Carlson, \emph{pouring-knots: Lean files and programs for ``How many pours does a knot need?''}, version 1.0.0, 2026, \url{https://github.com/drew2apps/pouring-knots}, doi:\,10.5281/zenodo.25586624.
+
+\bibitem{Sch54} H.~Schubert, \emph{\"Uber eine numerische Knoteninvariante}, Math.\ Z.\ \textbf{61} (1954), 245--288.
+
+\bibitem{Schu03} J.~Schultens, \emph{Additivity of bridge numbers of knots}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{135} (2003), 539--544; arXiv:math/0111032.
+
+\bibitem{SnapPy} M.~Culler, N.~M.~Dunfield, M.~Goerner and J.~R.~Weeks, \emph{SnapPy, a computer program for studying the geometry and topology of $3$-manifolds}, \url{https://snappy.computop.org}, version 3.3.2.
+
+\bibitem{TT18} S.~A.~Taylor and M.~Tomova, \emph{Additive invariants for knots, links and graphs in $3$-manifolds}, Geom.\ Topol.\ \textbf{22} (2018), 3235--3286; arXiv:1606.03408.
+
+\bibitem{Wal69} F.~Waldhausen, \emph{\"Uber Involutionen der $3$-Sph\"are}, Topology \textbf{8} (1969), 81--91.
+
+\end{thebibliography}
+}
+\end{document}
